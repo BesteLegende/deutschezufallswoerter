@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsche Zufallswörter</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 25px;
+}
+h1 { color: #70d6a0; }
+#words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+#words li {
+  background: #26364b;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>Deutsche Zufallswörter</h1>
+<ul id="words">
+<li>ab</li><li>an</li><li>am</li><li>aus</li>
+<li>Arm</li><li>Ast</li><li>Ball</li><li>Baum</li>
+<li>Bett</li><li>Blau</li><li>Brot</li><li>Buch</li>
+<li>Dach</li><li>Dorf</li><li>Ecke</li><li>Eis</li>
+<li>Elf</li><li>Ende</li><li>Feld</li><li>Film</li>
+<li>Fisch</li><li>Flug</li><li>Frau</li><li>Frosch</li>
+<li>Fuß</li><li>Geld</li><li>Glas</li><li>Gold</li>
+<li>Gras</li><li>Haar</li><li>Hahn</li><li>Hand</li>
+<li>Haus</li><li>Heft</li><li>Herz</li><li>Hund</li>
+<li>Insel</li><li>Jagd</li><li>Kamm</li><li>Kern</li>
+<li>Kind</li><li>Kino</li><li>Korb</li><li>Kuh</li>
+<li>Kuss</li><li>Land</li><li>Lied</li><li>Luft</li>
+<li>Lust</li><li>Maus</li><li>Meer</li><li>Milch</li>
+<li>Mond</li><li>Mund</li><li>Nacht</li><li>Nase</li>
+<li>Ohr</li><li>Park</li><li>Paar</li><li>Rad</li>
+
+<li>Abend</li><li>Arbeit</li><li>Blume</li><li>Brille</li>
+<li>Bruder</li><li>Decke</li><li>Decke</li><li>Donner</li>
+<li>Drache</li><li>Dusche</li><li>Eltern</li><li>Erde</li>
+<li>Farbe</li><li>Feuer</li><li>Finger</li><li>Flasche</li>
+<li>Fliege</li><li>Flügel</li><li>Freude</li><li>Freund</li>
+<li>Frühling</li><li>Garten</li><li>Geburt</li><li>Geist</li>
+<li>Gemüse</li><li>Gesicht</li><li>Gewitter</li><li>Gläser</li>
+<li>Gruppe</li><li>Himmel</li><li>Hunger</li><li>Insekten</li>
+<li>Jacke</li><li>Januar</li><li>Kamera</li><li>Kerzen</li>
+<li>Kissen</li><li>Kleider</li><li>Koffer</li><li>Kuchen</li>
+<li>Lachen</li><li>Lampe</li><li>Laufen</li><li>Lehrer</li>
+<li>Lesen</li><li>Liebling</li><li>Maschine</li><li>Musiker</li>
+<li>Nachbar</li><li>Nummer</li><li>Ordnung</li><li>Papier</li>
+<li>Planeten</li><li>Regen</li><li>Reise</li><li>Schalter</li>
+<li>Schnee</li><li>Schule</li><li>Sommer</li><li>Sprache</li>
+<li>Telefon</li><li>Winter</li><li>Wolken</li><li>Wunder</li>
+
+<li>Abenteuer</li><li>Arbeitsplatz</li>
+<li>Augenblick</li><li>Begeisterung</li>
+<li>Bequemlichkeit</li><li>Eigenschaft</li>
+<li>Entscheidung</li><li>Fahrradfahren</li>
+<li>Freundschaft</li><li>Geschwindigkeit</li>
+</ul>
+
+<script>
+const list = document.getElementById("words");
+const words = Array.from(list.children);
+
+// Zufällige Reihenfolge bei jedem Laden
+for (let i = words.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [words[i], words[j]] = [words[j], words[i]];
+}
+words.forEach(word => list.appendChild(word));
+</script>
+
+</body>
+</html>
